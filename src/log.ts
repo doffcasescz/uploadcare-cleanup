@@ -1,6 +1,6 @@
 const LOG_DIRECTORY = process.env.LOG_DIRECTORY || "./logs";
 
-const logFileName = `${date.formatedDate}.txt`;
+const logFileName = `${date.formatedDate}.log`;
 const logFilePath = `${LOG_DIRECTORY}/${logFileName}`;
 
 // Ensure the log directory exists

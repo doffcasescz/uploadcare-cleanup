@@ -4,13 +4,11 @@ import {
   deleteFiles,
   UploadcareSimpleAuthSchema,
 } from "@uploadcare/rest-client";
-import { configDotenv } from "dotenv";
-
-configDotenv();
+import { CONFIG } from "./config.js";
 
 const uploadcareSimpleAuthSchema = new UploadcareSimpleAuthSchema({
-  publicKey: process.env.UPLOADCARE_PUBLIC_KEY || "",
-  secretKey: process.env.UPLOADCARE_SECRET_KEY || "",
+  publicKey: CONFIG.UPLOADCARE.PUBLIC_KEY,
+  secretKey: CONFIG.UPLOADCARE.SECRET_KEY,
 });
 
 function olderThan(days: number = 30): Date {
