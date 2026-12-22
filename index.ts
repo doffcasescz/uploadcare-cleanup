@@ -1,4 +1,4 @@
-import { CONFIG } from "./src/config.js";
+import { CONFIG, SAFE_CONFIG } from "./src/config.js";
 import {date} from "./src/date.js";
 import { gitUtils } from "./src/git-utils.js";
 import { logMessage } from "./src/log.js";
@@ -10,6 +10,8 @@ import {
 } from "./src/uploadcare.js";
 
 async function main() {
+  console.info("Runtime configuration (secret values redacted):", SAFE_CONFIG);
+
   const oldFiles = await getOlderUploads(CONFIG.REMOVE_OLDER_THAN);
 
   if (oldFiles.length === 0) {
